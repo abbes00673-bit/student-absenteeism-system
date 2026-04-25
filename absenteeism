@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منارة الولاية - الموسوعة الدينية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(145deg, #0a2f2a 0%, #06423a 100%);
+            color: #f5f3e9;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .hero { text-align: center; margin-bottom: 40px; }
+        .hero h1 { font-size: 2.5rem; background: linear-gradient(135deg, #ffdd99, #d4af37); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p { font-size: 1rem; color: #e0d6b0; margin-top: 8px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px; }
+        .nav-card {
+            background: rgba(255,248,225,0.1); backdrop-filter: blur(10px); border-radius: 35px;
+            border: 1px solid rgba(212,175,55,0.4); padding: 30px 15px; text-align: center; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-card:hover { transform: translateY(-8px); background: rgba(212,175,55,0.25); border-color: #d4af37; }
+        .nav-card i { font-size: 3rem; color: #f5c542; margin-bottom: 12px; }
+        .nav-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+        .nav-card p { font-size: 0.75rem; color: #ddd; }
+        .page-content { display: none; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .back-btn { background: #d4af37; border: none; padding: 10px 25px; border-radius: 40px; cursor: pointer; font-weight: bold; margin-bottom: 20px; font-size: 1rem; color: #0a2f2a; }
+        .back-btn i { margin-left: 8px; }
+        .search-box { width: 100%; padding: 12px 20px; border-radius: 50px; border: none; background: rgba(255,255,255,0.2); color: white; margin-bottom: 20px; font-size: 1rem; }
+        .search-box::placeholder { color: #ccc; }
+        .items-list { list-style: none; max-height: 500px; overflow-y: auto; }
+        .items-list li { background: rgba(255,255,210,0.1); margin-bottom: 10px; padding: 12px 18px; border-radius: 40px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 12px; }
+        .items-list li:hover { background: rgba(212,175,55,0.4); transform: translateX(5px); }
+        .info-card { background: #0a2e2a; border-radius: 30px; padding: 20px; margin-top: 20px; text-align: center; border-right: 4px solid #d4af37; display: none; }
+        .info-card h3 { color: #f5c542; margin-bottom: 10px; }
+        footer { text-align: center; margin-top: 50px; padding: 20px; border-top: 1px solid rgba(212,175,55,0.3); font-size: 0.8rem; }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.8rem; }
+            .nav-card { padding: 20px 10px; }
+            .nav-card h3 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainPage" class="container">
+    <div class="hero">
+        <h1><i class="fas fa-mosque"></i> منارة الولاية</h1>
+        <p>الموسوعة الدينية الشاملة - اضغط على أيقونة للدخول</p>
+    </div>
+    <div class="cards-grid">
+        <div class="nav-card" onclick="showPage('quran')"><i class="fas fa-quran"></i><h3>القرآن الكريم</h3><p>114 سورة</p></div>
+        <div class="nav-card" onclick="showPage('duas')"><i class="fas fa-hands-praying"></i><h3>الأدعية</h3><p>أدعية مأثورة</p></div>
+        <div class="nav-card" onclick="showPage('ziyarat')"><i class="fas fa-hand-sparkles"></i><h3>الزيارات</h3><p>زيارات المعصومين</p></div>
+        <div class="nav-card" onclick="showPage('adhkar')"><i class="fas fa-mosque"></i><h3>الأذكار</h3><p>أذكار يومية</p></div>
+        <div class="nav-card" onclick="showPage('asma')"><i class="fas fa-star-of-life"></i><h3>أسماء الله الحسنى</h3><p>99 اسماً</p></div>
+        <div class="nav-card" onclick="showPage('masumeen')"><i class="fas fa-crown"></i><h3>أسماء المعصومين</h3><p>14 معصوم</p></div>
+        <div class="nav-card" onclick="showPage('anbiya')"><i class="fas fa-users"></i><h3>أسماء الأنبياء</h3><p>25 نبياً</p></div>
+        <div class="nav-card" onclick="showPage('occasions')"><i class="fas fa-calendar-day"></i><h3>المناسبات</h3><p>ولادات ووفيات</p></div>
+        <div class="nav-card" onclick="showPage('quiz')"><i class="fas fa-question-circle"></i><h3>أسئلة دينية</h3><p>أسئلة وأجوبة</p></div>
+        <div class="nav-card" onclick="showPage('munajat')"><i class="fas fa-heart"></i><h3>المناجاة</h3><p>مناجاة المعصومين</p></div>
+    </div>
+    <footer><i class="fas fa-dove"></i> منارة الولاية - جميع الحقوق محفوظة</footer>
+</div>
+
+<!-- ======================= الصفحات ======================= -->
+<div id="pageContainer"></div>
+
+<script>
+    // إظهار وإخفاء الصفحات
+    function showPage(pageName) {
+        document.getElementById('mainPage').style.display = 'none';
+        let container = document.getElementById('pageContainer');
+        
+        let existingPage = document.getElementById('page_' + pageName);
+        if(existingPage) {
+            existingPage.style.display = 'block';
+            return;
+        }
+        
+        let pageDiv = document.createElement('div');
+        pageDiv.id = 'page_' + pageName;
+        pageDiv.className = 'page-content';
+        
+        let backBtn = document.createElement('button');
+        backBtn.className = 'back-btn';
+        backBtn.innerHTML = '<i class="fas fa-arrow-right"></i> العودة للرئيسية';
+        backBtn.onclick = function() {
+            pageDiv.style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        };
+        pageDiv.appendChild(backBtn);
+        
+        let title = document.createElement('h1');
+        title.style.cssText = 'color:#d4af37; text-align:center; margin-bottom:20px;';
+        pageDiv.appendChild(title);
+        
+        if(pageName === 'quran') {
+            title.innerHTML = '<i class="fas fa-quran"></i> القرآن الكريم (عناوين السور)';
+            addSearchAndList(pageDiv, 'quranSearch', 'quranList', getSurahs());
+        }
+        else if(pageName === 'duas') {
+            title.innerHTML = '<i class="fas fa-hands-praying"></i> الأدعية المأثورة';
+            addSearchAndList(pageDiv, 'duaSearch', 'duaList', getDuas());
+        }
+        else if(pageName === 'ziyarat') {
+            title.innerHTML = '<i class="fas fa-hand-sparkles"></i> الزيارات المأثورة';
+            addSearchAndList(pageDiv, 'ziyaratSearch', 'ziyaratList', getZiyarat());
+        }
+        else if(pageName === 'adhkar') {
+            title.innerHTML = '<i class="fas fa-mosque"></i> الأذكار اليومية';
+            addListOnly(pageDiv, 'adhkarList', getAdhkar());
+        }
+        else if(pageName === 'asma') {
+            title.innerHTML = '<i class="fas fa-star-of-life"></i> أسماء الله الحسنى (99 اسماً)';
+            addSearchAndList(pageDiv, 'asmaSearch', 'asmaList', getAsma());
+        }
+        else if(pageName === 'masumeen') {
+            title.innerHTML = '<i class="fas fa-crown"></i> أسماء المعصومين (عليهم السلام)';
+            addSearchAndList(pageDiv, 'masumeenSearch', 'masumeenList', getMasumeen());
+        }
+        else if(pageName === 'anbiya') {
+            title.innerHTML = '<i class="fas fa-users"></i> أسماء الأنبياء (عليهم السلام)';
+            addSearchAndList(pageDiv, 'anbiyaSearch', 'anbiyaList', getAnbiya());
+        }
+        else if(pageName === 'occasions') {
+            title.innerHTML = '<i class="fas fa-calendar-day"></i> المناسبات الدينية';
+            addSearchAndList(pageDiv, 'occasionsSearch', 'occasionsList', getOccasions());
+        }
+        else if(pageName === 'quiz') {
+            title.innerHTML = '<i class="fas fa-question-circle"></i> أسئلة دينية (أسئلة وأجوبة)';
+            addListOnlyWithAnswer(pageDiv, 'quizList', getQuiz());
+        }
+        else if(pageName === 'munajat') {
+            title.innerHTML = '<i class="fas fa-heart"></i> المناجاة';
+            addSearchAndList(pageDiv, 'munajatSearch', 'munajatList', getMunajat());
+        }
+        
+        container.appendChild(pageDiv);
+        pageDiv.style.display = 'block';
+    }
+    
+    function addSearchAndList(container, searchId, listId, items) {
+        let search = document.createElement('input');
+        search.type = 'text';
+        search.id = searchId;
+        search.className = 'search-box';
+        search.placeholder = '🔍 بحث...';
+        container.appendChild(search);
+        
+        let ul = document.createElement('ul');
+        ul.id = listId;
+        ul.className = 'items-list';
+        container.appendChild(ul);
+        
+        let infoDiv = document.createElement('div');
+        infoDiv.id = 'info_' + listId;
+        infoDiv.className = 'info-card';
+        infoDiv.innerHTML = '<h3 id="infoTitle"></h3><p>سيتم عرض المحتوى لاحقاً</p>';
+        container.appendChild(infoDiv);
+        
+        function render(filter) {
+            let filtered = items.filter(i => i.includes(filter));
+            ul.innerHTML = filtered.map(item => `<li onclick="showInfoCard('info_${listId}', '${item.replace(/'/g, "\\'")}')"><i class="fas fa-angle-left"></i> ${item}</li>`).join('');
+        }
+        render('');
+        search.oninput = (e) => render(e.target.value);
+    }
+    
+    function addListOnly(container, listId, items) {
+        let ul = document.createElement('ul');
+        ul.id = listId;
+        ul.className = 'items-list';
+        container.appendChild(ul);
+        
+        let infoDiv = document.createElement('div');
+        infoDiv.id = 'info_' + listId;
+        infoDiv.className = 'info-card';
+        infoDiv.innerHTML = '<h3 id="infoTitle"></h3><p>سيتم عرض المحتوى لاحقاً</p>';
+        container.appendChild(infoDiv);
+        
+        ul.innerHTML = items.map(item => `<li onclick="showInfoCard('info_${listId}', '${item.replace(/'/g, "\\'")}')"><i class="fas fa-angle-left"></i> ${item}</li>`).join('');
+    }
+    
+    function addListOnlyWithAnswer(container, listId, items) {
+        let ul = document.createElement('ul');
+        ul.id = listId;
+        ul.className = 'items-list';
+        container.appendChild(ul);
+        
+        let infoDiv = document.createElement('div');
+        infoDiv.id = 'info_' + listId;
+        infoDiv.className = 'info-card';
+        infoDiv.innerHTML = '<h3 id="infoTitle"></h3><p id="infoAnswer"></p>';
+        container.appendChild(infoDiv);
+        
+        ul.innerHTML = items.map(item => `<li onclick="showQuizAnswer('info_${listId}', '${item.question.replace(/'/g, "\\'")}', '${item.answer.replace(/'/g, "\\'")}')"><i class="fas fa-question-circle"></i> ${item.question}</li>`).join('');
+    }
+    
+    window.showInfoCard = function(infoId, title) {
+        let infoDiv = document.getElementById(infoId);
+        if(infoDiv) {
+            infoDiv.style.display = 'block';
+            infoDiv.querySelector('h3').innerHTML = title;
+            if(infoDiv.querySelector('p') && !infoDiv.querySelector('#infoAnswer')) infoDiv.querySelector('p').innerHTML = 'سيتم عرض المحتوى لاحقاً';
+        }
+    };
+    
+    window.showQuizAnswer = function(infoId, question, answer) {
+        let infoDiv = document.getElementById(infoId);
+        if(infoDiv) {
+            infoDiv.style.display = 'block';
+            infoDiv.querySelector('h3').innerHTML = question;
+            infoDiv.querySelector('#infoAnswer').innerHTML = `<strong>الإجابة:</strong> ${answer}`;
+        }
+    };
+    
+    window.showPage = showPage;
+    
+    // ======================= البيانات =======================
+    function getSurahs() {
+        return ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+    }
+    function getDuas() { return ["دعاء الفرج","دعاء الصباح","دعاء الندبة","دعاء التوسل","دعاء كميل","دعاء السمات","دعاء الجوشن الكبير","دعاء أبي حمزة الثمالي","دعاء مكارم الأخلاق","دعاء العهد"]; }
+    function getZiyarat() { return ["زيارة عاشوراء","زيارة الجامعة الكبيرة","زيارة آل ياسين","زيارة وارث","زيارة الناحية المقدسة","زيارة الأربعين","زيارة أمين الله","زيارة الرضا (ع)","زيارة الزهراء (ع)","زيارة العباس (ع)","زيارة المعصومة (ع)","زيارة السيدة زينب (ع)"]; }
+    function getAdhkar() { return ["تسبيح الزهراء (ع)","أذكار الصباح","أذكار المساء","الاستغفار","التسبيحات الأربع","ذكر النوم","ذكر الركوع","ذكر بعد الصلاة"]; }
+    function getAsma() { return ["الرحمن","الرحيم","الملك","القدوس","السلام","المؤمن","المهيمن","العزيز","الجبار","المتكبر","الخالق","البارئ","المصور","الغفار","القهار","الوهاب","الرزاق","الفتاح","العليم","القابض","الباسط","الخافض","الرافع","المعز","المذل","السميع","البصير","الحكم","العدل","اللطيف","الخبير","الحليم","العظيم","الغفور","الشكور","العلي","الكبير","الحفيظ","المقيت","الحسيب","الجليل","الكريم","الرقيب","المجيب","الواسع","الحكيم","الودود","المجيد","الباعث","الشهيد","الحق","الوكيل","القوي","المتين","الولي","الحميد","المحصي","المبدئ","المعيد","المحيي","المميت","الحي","القيوم","الواجد","الماجد","الواحد","الأحد","الصمد","القادر","المقتدر","المقدم","المؤخر","الأول","الأخر","الظاهر","الباطن","الوالي","المتعالي","البر","التواب","المنتقم","العفو","الرؤوف","مالك الملك","ذو الجلال والإكرام","المقسط","الجامع","الغني","المغني","المانع","الضار","النافع","النور","الهادي","البديع","الباقي","الوارث","الرشيد","الصبور"]; }
+    function getMasumeen() { return ["النبي محمد (ص)","الإمام علي (ع)","فاطمة الزهراء (ع)","الإمام الحسن (ع)","الإمام الحسين (ع)","الإمام السجاد (ع)","الإمام الباقر (ع)","الإمام الصادق (ع)","الإمام الكاظم (ع)","الإمام الرضا (ع)","الإمام الجواد (ع)","الإمام الهادي (ع)","الإمام العسكري (ع)","الإمام المهدي (عج)"]; }
+    function getAnbiya() { return ["آدم (ع)","إدريس (ع)","نوح (ع)","هود (ع)","صالح (ع)","إبراهيم (ع)","لوط (ع)","إسماعيل (ع)","إسحاق (ع)","يعقوب (ع)","يوسف (ع)","أيوب (ع)","شعيب (ع)","موسى (ع)","هارون (ع)","داود (ع)","سليمان (ع)","إلياس (ع)","اليسع (ع)","يونس (ع)","ذو الكفل (ع)","زكريا (ع)","يحيى (ع)","عيسى (ع)","محمد (ص)"]; }
+    function getOccasions() { return ["ولادة النبي (ص) - 17 ربيع الأول","ولادة الإمام علي (ع) - 13 رجب","ولادة فاطمة الزهراء (ع) - 20 جمادى الآخرة","ولادة الإمام الحسين (ع) - 3 شعبان","استشهاد الإمام علي (ع) - 21 رمضان","استشهاد الإمام الحسين (ع) - 10 محرم","استشهاد فاطمة الزهراء (ع) - 3 جمادى الآخرة","عيد الفطر - 1 شوال","عيد الأضحى - 10 ذو الحجة","عيد الغدير - 18 ذو الحجة"]; }
+    function getQuiz() { 
+        return [
+            {question: "ما هي أول سورة نزلت في القرآن الكريم؟", answer: "سورة العلق"},
+            {question: "كم عدد سور القرآن الكريم؟", answer: "114 سورة"},
+            {question: "من هو أول الأنبياء؟", answer: "آدم عليه السلام"},
+            {question: "من هو خاتم الأنبياء والمرسلين؟", answer: "محمد صلى الله عليه وآله"},
+            {question: "ما هي السورة التي تسمى عروس القرآن؟", answer: "سورة الرحمن"},
+            {question: "كم عدد أسماء الله الحسنى؟", answer: "99 اسماً"},
+            {question: "ما هي السورة التي تسمى قلب القرآن؟", answer: "سورة يس"},
+            {question: "من هو الصحابي الذي لقب بأسد الله؟", answer: "حمزة بن عبد المطلب"},
+            {question: "ما هي أعظم آية في القرآن؟", answer: "آية الكرسي"},
+            {question: "كم سنة استمر نزول القرآن؟", answer: "23 سنة"}
+        ];
+    }
+    function getMunajat() { return ["مناجاة شعبانية","مناجاة الراغبين","مناجاة الخائفين","مناجاة الذاكرين","مناجاة المحبين","مناجاة التائبين","مناجاة المرتجعين","مناجاة المريدين","مناجاة العارفين"]; }
+</script>
+</body>
+</html>
